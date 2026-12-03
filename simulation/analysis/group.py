@@ -18,7 +18,9 @@ from utils.charts import get_LLM_order, get_pretty_name_llm
 from .app import app, global_store
 from .utils import create_table, generate_colors, prepare_fig_for_export
 
-pio.kaleido.scope.mathjax = None
+# plotly>=6 removed pio.kaleido.scope; only affects PDF export (MathJax banner)
+if hasattr(pio.kaleido, "scope") and pio.kaleido.scope is not None:
+    pio.kaleido.scope.mathjax = None
 
 # Run selection
 run_selection = html.Div(
@@ -157,7 +159,8 @@ group = html.Div(
     Input("datatable-groups", "derived_virtual_indices"),
 )
 def update_runs_display(row_ids):
-    return row_ids
+    # derived_virtual_indices is None on first render; newer dash_table crashes on null
+    return row_ids or []
 
 
 from .plots import get_figures_group
@@ -187,6 +190,9 @@ def update_statistics(group_name, selected_groups, table_data, export_clicks):
         trigger_id = ctx.triggered[0]["prop_id"].split(".")[0]
     if export_clicks > 0 and trigger_id == "export-group-data":
         export = True
+    if not selected_groups or not table_data:
+        # first render: table not populated / nothing selected yet
+        raise dash.exceptions.PreventUpdate
     id_to_display_name = {d["id"]: d["display_name"] for d in table_data}
     preprocessing_data = global_store(group_name)
     summary_group_df = preprocessing_data["summary_group_df"]

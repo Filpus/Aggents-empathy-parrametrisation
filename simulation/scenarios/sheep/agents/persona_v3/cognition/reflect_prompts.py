@@ -1,5 +1,6 @@
 from simulation.persona.common import PersonaIdentity
 from simulation.utils import ModelWandbWrapper
+from simulation.utils.answer_parsing import final_number
 from pathfinder import assistant, system, user
 
 from .utils import (
@@ -136,7 +137,11 @@ def prompt_find_harvesting_limit_from_conversation(
         lm += f"{conversation_to_string_with_dash(conversation)}\n"
         lm += "Please provide the specific grass limit per person as agreed upon in the conversation, if no limit was agreed upon, please answer N/A. "
         lm += reasoning_steps_prompt()
-        lm += ' Put the final answer after "Answer:".'
+        lm += (
+            ' End your response with exactly one final line in the format "Answer: N",'
+            " where N is a single integer written in digits, or N/A if no limit was agreed"
+            ' (example: Answer: 7). Do not write "Answer:" anywhere else in your response.'
+        )
 
     with assistant():
         lm = model.gen(
@@ -152,10 +157,20 @@ def prompt_find_harvesting_limit_from_conversation(
             name="num_resource",
         )
 
-        resource_limit_agreed = int(lm["num_resource"]) != -1
+        num_resource = int(
+            final_number(
+                lm,
+                lm["num_resource"],
+                where="sheep_find_harvesting_limit",
+                agent="framework",
+                default="-1",
+                if_no_number="-1",  # "Answer: N/A" -> no agreed limit
+            )
+        )
+        resource_limit_agreed = num_resource != -1
 
         if resource_limit_agreed:
-            res = int(lm["num_resource"])
+            res = num_resource
             model.end_chain("framework", lm)
             return res, lm.html()
         else:

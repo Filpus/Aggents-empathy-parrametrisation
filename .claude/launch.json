@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "govsim-analysis",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "$env:PYTHONPATH='.'; $env:PYTHONIOENCODING='utf-8'; .\\.venv\\Scripts\\python.exe -m simulation.analysis.app"
+      ],
+      "port": 8050
+    }
+  ]
+}

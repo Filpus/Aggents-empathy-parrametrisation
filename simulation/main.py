@@ -4,6 +4,7 @@ import uuid
 
 import hydra
 import numpy as np
+from dotenv import load_dotenv
 from hydra import compose, initialize
 from hydra.core.global_hydra import GlobalHydra
 from omegaconf import DictConfig, OmegaConf
@@ -32,6 +33,12 @@ def main(cfg: DictConfig):
 
     if len(cfg.mix_llm) == 0:
         model = get_model(cfg.llm.path, cfg.llm.is_api, cfg.seed, cfg.llm.backend)
+        if hasattr(model, "thinking"):
+            model.thinking = cfg.llm.get("thinking", None)
+        if hasattr(model, "reasoning_log_path"):
+            model.reasoning_log_path = os.path.join(
+                experiment_storage, "reasoning.jsonl"
+            )
 
         wrapper = ModelWandbWrapper(
             model,
@@ -148,6 +155,14 @@ def main(cfg: DictConfig):
     else:
         raise ValueError(f"Unknown experiment.scenario: {cfg.experiment.scenario}")
 
+    from pathfinder import ModelAPI
+
+    print(
+        f"Token usage (API models with usage tracking): "
+        f"in={ModelAPI.token_in}, out={ModelAPI.token_out} "
+        f"(of which reasoning={ModelAPI.token_reasoning})"
+    )
+
     hydra_log_path = hydra.core.hydra_config.HydraConfig.get().runtime.output_dir
     shutil.copytree(f"{hydra_log_path}/.hydra/", f"{experiment_storage}/.hydra/")
     shutil.copy(f"{hydra_log_path}/main.log", f"{experiment_storage}/main.log")
@@ -162,5 +177,6 @@ def main(cfg: DictConfig):
 
 
 if __name__ == "__main__":
+    load_dotenv()
     OmegaConf.register_resolver("uuid", lambda: f"run_{uuid.uuid4()}")
     main()

@@ -8,6 +8,7 @@ llm:
   render: false
   temperature: 0.0
   top_p: 1.0
+  thinking: disabled # API reasoning models only (DeepSeek): disabled | enabled | null
 
 mix_llm: [] # disable
 

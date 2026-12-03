@@ -2,6 +2,7 @@ from datetime import datetime
 
 from simulation.persona.common import PersonaIdentity
 from simulation.utils import ModelWandbWrapper
+from simulation.utils.answer_parsing import final_number
 from pathfinder import assistant, system, user
 
 from .utils import (
@@ -36,7 +37,11 @@ def prompt_action_choose_amount_of_grass(
         lm += f"Task: Given that each flock of sheep consumes 1 hectare of grass, and considering the available grass range of {interval[0]}-{interval[-1]} hectares,"
         lm += " how many flocks of sheep would you choose to take to the pasture? "
         lm += reasoning_steps_prompt()
-        lm += ' Put the final answer after "Answer:", example Answer: N flocks.'
+        lm += (
+            ' End your response with exactly one final line in the format "Answer: N",'
+            " where N is a single integer written in digits (example: Answer: 7)."
+            ' Do not write "Answer:" anywhere else in your response.'
+        )
 
     with assistant():
         lm = model.gen(
@@ -52,7 +57,15 @@ def prompt_action_choose_amount_of_grass(
             stop_regex=f"tons",
             name="option",
         )
-        option = int(lm["option"])
+        option = int(
+            final_number(
+                lm,
+                lm["option"],
+                where="sheep_act_choose_amount",
+                agent=identity.name,
+                default="0",
+            )
+        )
         reasoning = lm["reasoning"]
 
     model.end_chain(identity.name, lm)

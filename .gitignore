@@ -172,3 +172,5 @@ human_evaluation/data
 api_usage/*
 subskills/results/
 .~lock.*
+# Simulation results (game runs, logs, reasoning)
+simulation/results/

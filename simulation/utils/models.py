@@ -39,6 +39,9 @@ class ModelWandbWrapper:
     ):
         self.agent_chain = self.wanbd_logger.get_agent_chain(agent_name, phase_name)
         self.chain = self.wanbd_logger.start_chain(phase_name + "::" + query_name)
+        if hasattr(self.base_lm, "call_tag"):
+            # copies made during this chain inherit the tag (used for reasoning logs)
+            self.base_lm.call_tag = (agent_name, phase_name, query_name)
         return self.base_lm
 
     def end_chain(self, agent_name, lm):
