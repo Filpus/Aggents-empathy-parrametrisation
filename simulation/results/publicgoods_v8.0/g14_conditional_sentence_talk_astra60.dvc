@@ -1,0 +1,6 @@
+outs:
+- md5: 0249b6a40f9afb3fb501f6751341cf19.dir
+  size: 12103401
+  nfiles: 16
+  hash: md5
+  path: g14_conditional_sentence_talk_astra60

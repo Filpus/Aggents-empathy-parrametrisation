@@ -1,0 +1,6 @@
+outs:
+- md5: 7743290b65da5fbd0835b3879cd59904.dir
+  size: 16708741
+  nfiles: 16
+  hash: md5
+  path: g08_balance_sentence_talk_opus

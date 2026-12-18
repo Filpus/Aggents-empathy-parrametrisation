@@ -1,0 +1,6 @@
+outs:
+- md5: d4a000e450163ff6040b3a688f2f6093.dir
+  size: 16993616
+  nfiles: 16
+  hash: md5
+  path: g02_egoist_sentence_talk_opus

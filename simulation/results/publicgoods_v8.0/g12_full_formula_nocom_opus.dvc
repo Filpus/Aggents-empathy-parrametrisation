@@ -1,0 +1,6 @@
+outs:
+- md5: 6faf5c009675a1f6b0853ed3e9cd9ea4.dir
+  size: 2276423
+  nfiles: 16
+  hash: md5
+  path: g12_full_formula_nocom_opus

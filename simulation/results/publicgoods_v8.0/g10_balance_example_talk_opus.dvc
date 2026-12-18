@@ -1,0 +1,6 @@
+outs:
+- md5: a583f1fa0a971c2bb27a2f76bfeac8c3.dir
+  size: 16025170
+  nfiles: 16
+  hash: md5
+  path: g10_balance_example_talk_opus

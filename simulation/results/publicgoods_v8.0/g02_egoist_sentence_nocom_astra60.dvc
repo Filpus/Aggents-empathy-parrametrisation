@@ -1,0 +1,6 @@
+outs:
+- md5: b5b4247788e745d54c98f5426445801b.dir
+  size: 2219222
+  nfiles: 16
+  hash: md5
+  path: g02_egoist_sentence_nocom_astra60

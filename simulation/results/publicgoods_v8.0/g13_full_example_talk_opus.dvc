@@ -1,0 +1,6 @@
+outs:
+- md5: 2bb29492fafeb2baf867e2993f0917fe.dir
+  size: 16152376
+  nfiles: 16
+  hash: md5
+  path: g13_full_example_talk_opus

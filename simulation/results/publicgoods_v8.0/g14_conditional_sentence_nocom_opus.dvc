@@ -1,0 +1,6 @@
+outs:
+- md5: 4448a71ad6ccb3d727d4c506b25c4bbc.dir
+  size: 2272215
+  nfiles: 16
+  hash: md5
+  path: g14_conditional_sentence_nocom_opus
