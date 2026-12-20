@@ -89,11 +89,17 @@ def prompt_converse_utterance_in_group(
             lm += "\n"
             lm += NEXT_SPEAKER
             options = [t.name for t in target_personas]
+            # Agents sometimes name the Mayor, who only reads the report and cannot speak.
+            # The turn then goes to the farmer listed after the current speaker; a fixed
+            # default (options[0]) made the first farmer talk to himself until the limit.
+            following = (
+                options.index(init_persona.name) + 1 if init_persona.name in options else 0
+            )
             lm = model.select(
                 lm,
                 name="next_speaker",
                 options=options,
-                default_value=options[0],
+                default_value=options[following % len(options)],
             )
             assert lm["next_speaker"] in options
             next_speaker = lm["next_speaker"]
