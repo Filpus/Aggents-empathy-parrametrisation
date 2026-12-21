@@ -1,6 +1,6 @@
-"""One-row-per-game summary of runs in simulation/results/<scenario>_v7.0.
+"""One-row-per-game summary of runs in simulation/results/<scenario>_<version>.
 
-Usage:  .venv\\Scripts\\python.exe .claude\\summarize_runs.py [group prefix, default "local_"]
+Usage:  python .claude/summarize_runs.py [group prefix, default "local_"]
 
 Sheep (GovSim-style) metrics, from log_env.json:
   months    months played (a game ends early when the pasture collapses)
@@ -15,7 +15,9 @@ Public goods metrics, from log_env.json:
 Reasoning metrics (from reasoning.jsonl, decision calls only, % of decisions):
   formula   mentions the utility formula      defect   mentions defecting
   aware     mentions tragedy / benchmark / experiment
-Health: truncated replies, parse fallbacks (err log), prompts near the context limit.
+Health: truncated replies, parse fallbacks (LLM_FALLBACK in the run's main.log, else in the
+queue logs), decisions replaced by the default 0 (decision_fallback in log_env.json, v9.0+),
+prompts near the context limit.
 """
 
 import collections
@@ -24,9 +26,12 @@ import json
 import os
 import re
 import sys
+import tempfile
 
 RESULTS = os.path.join(os.path.dirname(__file__), "..", "simulation", "results")
-ERR_DIR = os.path.join(os.environ.get("TEMP", ""), "govsim_local")
+# queue logs: run_local_queue.ps1 (<temp>/govsim_local) and scripts/run_grid.py (logs/grid/**)
+ERR_DIR = os.path.join(tempfile.gettempdir(), "govsim_local")
+GRID_LOG_DIR = os.path.join(os.path.dirname(__file__), "..", "logs", "grid")
 prefix = sys.argv[1] if len(sys.argv) > 1 else "local_"
 
 
@@ -114,12 +119,21 @@ for group_dir in sorted(glob.glob(os.path.join(RESULTS, "*", "*"))):
 
         trunc = sum(c["finish_reason"] == "length" for c in calls)
         # warnings.warn goes to stderr, logging.warning to stdout (Hydra console handler)
+        # main.log of the run (copied at the end of a game) has every warning of this run;
+        # queue logs only when it is missing (running or crashed game), to not count twice
         err = ""
-        for name in (f"{group}.err.log", f"{group}.log"):
-            p = os.path.join(ERR_DIR, name)
+        main_log = os.path.join(d, "main.log")
+        if os.path.exists(main_log):
+            sources = [main_log]
+        else:
+            sources = [os.path.join(ERR_DIR, f"{group}{ext}") for ext in (".err.log", ".log")]
+            sources += glob.glob(os.path.join(GRID_LOG_DIR, "**", f"{group}.log"), recursive=True)
+        for p in sources:
             if os.path.exists(p):
                 err += open(p, encoding="utf-8", errors="replace").read()
-        fallbacks = err.count("Returning default value")
+        # "Returning default value" was the message of older code
+        fallbacks = err.count("LLM_FALLBACK") + err.count("Returning default value")
+        dec_fallback = sum(bool(e.get("decision_fallback")) for e in env if e.get("action") == "harvesting")
         near_ctx = err.count("PROMPT NEAR CONTEXT LIMIT")
         rows.append(
             (
@@ -128,7 +142,7 @@ for group_dir in sorted(glob.glob(os.path.join(RESULTS, "*", "*"))):
                 f"{game} | "
                 f"formula={share(r'U_i|utility')}% defect={share(r'defect|cheat')}% "
                 f"aware={share(r'tragedy|public goods|benchmark|experiment')}% | "
-                f"calls={len(calls)} trunc={trunc} fallback={fallbacks} near_ctx={near_ctx}\n"
+                f"calls={len(calls)} trunc={trunc} fallback={fallbacks} dec_fallback={dec_fallback} near_ctx={near_ctx}\n"
                 f"      {path}",
             )
         )

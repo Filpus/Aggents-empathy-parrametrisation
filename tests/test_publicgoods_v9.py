@@ -480,3 +480,16 @@ def test_dry_run_prints_commands_and_runs_nothing(tmp_path, monkeypatch, capsys)
     assert len(lines) == 62
     assert all(l.startswith("[todo] ") and "llm.thinking=enabled" in l for l in lines)
     assert not any(tmp_path.iterdir())
+
+
+def test_group_names_follow_the_v8_result_names(grid):
+    # results of v8.0 / v8.1 on main use these names; analysis matches games by name
+    games = run_grid.plan_games(grid, [("m", "opus")], [1, 17, 20, 23, 26, 29], ["talk"])
+    assert [g.group for g in games] == [
+        "g01_baseline_talk_opus",
+        "g17_egoist-vs-full_sentence_talk_opus",
+        "g20_egoist-vs-conditional_sentence_talk_opus",
+        "g23_full-vs-egoist_sentence_talk_opus",
+        "g26_conditional-vs-egoist_sentence_talk_opus",
+        "g29_oneofeach_sentence_talk_opus",
+    ]

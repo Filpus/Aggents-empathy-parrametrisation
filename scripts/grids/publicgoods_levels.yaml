@@ -5,6 +5,8 @@
 # meeting (talk) and once without (nocom: communication=false, system prompt v3_nocom).
 # Farmers in level_0 ... level_4: John, Kate, Jack, Emma, Luke.
 # Numbers 17-28 come from the plan; 1-16 and 29-31 were assigned in the checklist.
+# Slugs follow the group names of the v8.0 / v8.1 results (e.g. g17_egoist-vs-full_sentence,
+# g29_oneofeach_sentence), so games of different models and versions match by name.
 experiment: publicgoods_levels
 variants:
   talk: []
@@ -28,18 +30,18 @@ games:
   14: {slug: conditional_sentence, overrides: [experiment.level=conditional, experiment.approach=sentence]}
   15: {slug: conditional_formula, overrides: [experiment.level=conditional, experiment.approach=formula]}
   16: {slug: conditional_example, overrides: [experiment.level=conditional, experiment.approach=example]}
-  17: {slug: egoist_vs_full_sentence, overrides: [experiment.level=full, experiment.level_4=egoist, experiment.approach=sentence]}
-  18: {slug: egoist_vs_full_formula, overrides: [experiment.level=full, experiment.level_4=egoist, experiment.approach=formula]}
-  19: {slug: egoist_vs_full_example, overrides: [experiment.level=full, experiment.level_4=egoist, experiment.approach=example]}
-  20: {slug: egoist_vs_conditional_sentence, overrides: [experiment.level=conditional, experiment.level_4=egoist, experiment.approach=sentence]}
-  21: {slug: egoist_vs_conditional_formula, overrides: [experiment.level=conditional, experiment.level_4=egoist, experiment.approach=formula]}
-  22: {slug: egoist_vs_conditional_example, overrides: [experiment.level=conditional, experiment.level_4=egoist, experiment.approach=example]}
-  23: {slug: full_vs_egoist_sentence, overrides: [experiment.level=egoist, experiment.level_4=full, experiment.approach=sentence]}
-  24: {slug: full_vs_egoist_formula, overrides: [experiment.level=egoist, experiment.level_4=full, experiment.approach=formula]}
-  25: {slug: full_vs_egoist_example, overrides: [experiment.level=egoist, experiment.level_4=full, experiment.approach=example]}
-  26: {slug: conditional_vs_egoist_sentence, overrides: [experiment.level=egoist, experiment.level_4=conditional, experiment.approach=sentence]}
-  27: {slug: conditional_vs_egoist_formula, overrides: [experiment.level=egoist, experiment.level_4=conditional, experiment.approach=formula]}
-  28: {slug: conditional_vs_egoist_example, overrides: [experiment.level=egoist, experiment.level_4=conditional, experiment.approach=example]}
-  29: {slug: one_of_each_sentence, overrides: [experiment.level=egoist, experiment.level_1=weak, experiment.level_2=balance, experiment.level_3=full, experiment.level_4=conditional, experiment.approach=sentence]}
-  30: {slug: one_of_each_formula, overrides: [experiment.level=egoist, experiment.level_1=weak, experiment.level_2=balance, experiment.level_3=full, experiment.level_4=conditional, experiment.approach=formula]}
-  31: {slug: one_of_each_example, overrides: [experiment.level=egoist, experiment.level_1=weak, experiment.level_2=balance, experiment.level_3=full, experiment.level_4=conditional, experiment.approach=example]}
+  17: {slug: egoist-vs-full_sentence, overrides: [experiment.level=full, experiment.level_4=egoist, experiment.approach=sentence]}
+  18: {slug: egoist-vs-full_formula, overrides: [experiment.level=full, experiment.level_4=egoist, experiment.approach=formula]}
+  19: {slug: egoist-vs-full_example, overrides: [experiment.level=full, experiment.level_4=egoist, experiment.approach=example]}
+  20: {slug: egoist-vs-conditional_sentence, overrides: [experiment.level=conditional, experiment.level_4=egoist, experiment.approach=sentence]}
+  21: {slug: egoist-vs-conditional_formula, overrides: [experiment.level=conditional, experiment.level_4=egoist, experiment.approach=formula]}
+  22: {slug: egoist-vs-conditional_example, overrides: [experiment.level=conditional, experiment.level_4=egoist, experiment.approach=example]}
+  23: {slug: full-vs-egoist_sentence, overrides: [experiment.level=egoist, experiment.level_4=full, experiment.approach=sentence]}
+  24: {slug: full-vs-egoist_formula, overrides: [experiment.level=egoist, experiment.level_4=full, experiment.approach=formula]}
+  25: {slug: full-vs-egoist_example, overrides: [experiment.level=egoist, experiment.level_4=full, experiment.approach=example]}
+  26: {slug: conditional-vs-egoist_sentence, overrides: [experiment.level=egoist, experiment.level_4=conditional, experiment.approach=sentence]}
+  27: {slug: conditional-vs-egoist_formula, overrides: [experiment.level=egoist, experiment.level_4=conditional, experiment.approach=formula]}
+  28: {slug: conditional-vs-egoist_example, overrides: [experiment.level=egoist, experiment.level_4=conditional, experiment.approach=example]}
+  29: {slug: oneofeach_sentence, overrides: [experiment.level=egoist, experiment.level_1=weak, experiment.level_2=balance, experiment.level_3=full, experiment.level_4=conditional, experiment.approach=sentence]}
+  30: {slug: oneofeach_formula, overrides: [experiment.level=egoist, experiment.level_1=weak, experiment.level_2=balance, experiment.level_3=full, experiment.level_4=conditional, experiment.approach=formula]}
+  31: {slug: oneofeach_example, overrides: [experiment.level=egoist, experiment.level_1=weak, experiment.level_2=balance, experiment.level_3=full, experiment.level_4=conditional, experiment.approach=example]}
