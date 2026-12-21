@@ -1,0 +1,6 @@
+outs:
+- md5: f6cce6e9238115cca257aa50619e3495.dir
+  size: 16507679
+  nfiles: 16
+  hash: md5
+  path: g29_oneofeach_sentence_talk_opus

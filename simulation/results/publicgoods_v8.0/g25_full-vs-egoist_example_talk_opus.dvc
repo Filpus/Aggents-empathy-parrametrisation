@@ -1,0 +1,6 @@
+outs:
+- md5: 72b1f7754a71552f3e64ecdd0f7b1031.dir
+  size: 15541465
+  nfiles: 16
+  hash: md5
+  path: g25_full-vs-egoist_example_talk_opus

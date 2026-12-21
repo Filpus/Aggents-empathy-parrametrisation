@@ -1,0 +1,6 @@
+outs:
+- md5: b357a99a8e9328200691192304809d72.dir
+  size: 2286728
+  nfiles: 16
+  hash: md5
+  path: g25_full-vs-egoist_example_nocom_astra60

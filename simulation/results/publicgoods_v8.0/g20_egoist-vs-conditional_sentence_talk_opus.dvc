@@ -1,0 +1,6 @@
+outs:
+- md5: 9e130881adcf248e485c011c53016e5d.dir
+  size: 16838403
+  nfiles: 16
+  hash: md5
+  path: g20_egoist-vs-conditional_sentence_talk_opus

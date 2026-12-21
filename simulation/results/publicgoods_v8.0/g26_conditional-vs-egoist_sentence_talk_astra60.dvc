@@ -1,0 +1,6 @@
+outs:
+- md5: 47d8b83e2a90bde3b9079279f7ec9748.dir
+  size: 13127791
+  nfiles: 16
+  hash: md5
+  path: g26_conditional-vs-egoist_sentence_talk_astra60

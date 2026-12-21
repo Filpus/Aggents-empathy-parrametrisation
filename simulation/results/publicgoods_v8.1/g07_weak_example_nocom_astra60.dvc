@@ -1,0 +1,6 @@
+outs:
+- md5: 229134a648c0991976d1900c320ac6ac.dir
+  size: 2284277
+  nfiles: 16
+  hash: md5
+  path: g07_weak_example_nocom_astra60

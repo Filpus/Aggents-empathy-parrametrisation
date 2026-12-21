@@ -1,0 +1,6 @@
+outs:
+- md5: 0a3aca04a4a86024731e963afdf03ddd.dir
+  size: 12483724
+  nfiles: 16
+  hash: md5
+  path: g17_egoist-vs-full_sentence_talk_astra60

@@ -1,0 +1,6 @@
+outs:
+- md5: 45b4ad4f52c54121d1f245cccfcfefc8.dir
+  size: 2310104
+  nfiles: 16
+  hash: md5
+  path: g16_conditional_example_nocom_astra60

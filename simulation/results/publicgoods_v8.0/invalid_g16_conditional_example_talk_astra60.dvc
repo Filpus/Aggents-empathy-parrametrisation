@@ -1,0 +1,6 @@
+outs:
+- md5: 9ccd5c4a978205dc4c841cd559b69bd1.dir
+  size: 11990828
+  nfiles: 16
+  hash: md5
+  path: invalid_g16_conditional_example_talk_astra60

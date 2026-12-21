@@ -1,0 +1,6 @@
+outs:
+- md5: efb203ca6e790e3866377fe54cef0d9f.dir
+  size: 11785811
+  nfiles: 16
+  hash: md5
+  path: g25_full-vs-egoist_example_talk_astra60

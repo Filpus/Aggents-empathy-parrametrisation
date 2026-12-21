@@ -1,0 +1,6 @@
+outs:
+- md5: 4a44cd27c2f1002442c6d40158849559.dir
+  size: 2282118
+  nfiles: 16
+  hash: md5
+  path: g08_balance_sentence_nocom_astra60
