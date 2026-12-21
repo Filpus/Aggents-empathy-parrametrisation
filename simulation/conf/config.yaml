@@ -6,7 +6,7 @@ llm:
   backend: transformers
   is_api: false
   render: false
-  temperature: 0.0
+  temperature: 0.0 # null = do not send temperature / top_p: the settings of the model's producer (used by scripts/run_grid.py)
   top_p: 1.0
   thinking: enabled # default on (Mateusz, 2026-12-17); API reasoning models: disabled | enabled | null; Ollama also low | medium | high (gpt-oss)
   truncation_pressure: true # D6b: tell agents a decision cut off by the length limit = no sheep

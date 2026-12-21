@@ -14,5 +14,6 @@ python-dotenv
 flask_caching
 sentence_transformers
 randomname
+httpx  # Ollama client (pathfinder)
 #Dev
 black

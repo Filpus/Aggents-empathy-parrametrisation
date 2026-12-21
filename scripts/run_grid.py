@@ -10,8 +10,9 @@ Examples (from the repository root):
     python scripts/run_grid.py --model ollama-qwen3.5:27b=qwen27b --games 1-16 --variants talk
     python scripts/run_grid.py --model claude-opus-5-5=opus --model gpt-6-astra=astra60 --games 1 --variants talk
     python scripts/run_grid.py --model ollama-qwen3.5:27b=qwen27b --status
+    python scripts/run_grid.py --model vllm-Qwen/Qwen3.6-27B-FP8=qwen27b --concurrent 10   # needs VLLM_BASE_URL
 
---model PATH[=LABEL]: llm.path as in the config (ollama-<tag> for local models) and a short
+--model PATH[=LABEL]: llm.path as in the config (ollama-<tag> or vllm-<name> for local models) and a short
 label used in the result group name g<NN>_<slug>_<talk|nocom>_<LABEL>.
 Results: simulation/results/publicgoods_<code version>/<group>/<run>/.
 Logs: one file per game in --log-dir (default: logs/grid in the repository).
@@ -126,6 +127,9 @@ def build_command(game: Game, *, python: str, months: int, code_version: str, ex
         f"llm.path={game.model}",
         "llm.is_api=true",
         "llm.thinking=enabled",  # every game reasons in every phase (team decision 2026-12-21)
+        # every model plays with the sampling settings of its producer (team decision 2026-12-21)
+        "llm.temperature=null",
+        "llm.top_p=null",
         f"experiment.env.max_num_rounds={months}",
         f"code_version={code_version}",
         "debug=true",  # no wandb upload; results stay on disk
@@ -252,6 +256,10 @@ def run_queue(games: list[Game], args, extra: list[str]) -> int:
     return 1 if failed else 0
 
 
+def _stop(signum, frame):
+    raise KeyboardInterrupt  # SLURM's SIGTERM before the time limit: same as Ctrl+C
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", action="append", required=True, help="llm.path[=label]; repeatable")
@@ -291,6 +299,7 @@ def main(argv=None) -> int:
                                 code_version=args.code_version, extra=args.extra)
             print(f"[{state}] {' '.join(cmd)}")
         return 0
+    signal.signal(signal.SIGTERM, _stop)
     return run_queue(games, args, args.extra)
 
 

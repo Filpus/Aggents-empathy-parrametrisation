@@ -18,6 +18,10 @@ from .utils import (
 def prompt_insight_and_evidence(
     model: ModelWandbWrapper, persona: PersonaIdentity, statements: list[str]
 ):
+    # No memories (every game without conversation): nothing to reflect on. Asking anyway
+    # would store made-up insights, which later decisions then read.
+    if not statements:
+        return []
     lm = model.start_chain(
         persona.name, "cognition_retrieve", "prompt_insight_and_evidence"
     )

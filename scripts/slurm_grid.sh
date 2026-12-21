@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Fallback for cards below 48 GB (default: scripts/slurm_grid_vllm.sh).
 # Template of a SLURM job: own Ollama server on the GPU node + part of the public goods grid.
 # Adjust the #SBATCH lines (partition, account, GPU type, time) to the cluster.
 #

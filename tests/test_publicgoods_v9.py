@@ -493,3 +493,40 @@ def test_group_names_follow_the_v8_result_names(grid):
         "g26_conditional-vs-egoist_sentence_talk_opus",
         "g29_oneofeach_sentence_talk_opus",
     ]
+
+
+# --- review of 2026-12-21: empty memory, explanations under insights, sampling ---------
+
+
+def test_no_memories_means_no_reflection_request():
+    backend = RecordingAPI(["1. Made up (because of 1)", "spare"])
+    persona = PersonaIdentity("persona_0", "John", goals="")
+    assert prompt_insight_and_evidence(make_wrapper(backend), persona, []) == []
+    assert backend.calls == 0
+
+
+def test_reflection_keeps_items_after_an_explanation_paragraph():
+    # shape of about 25% of the Opus reflections (v8): title, evidence, explanation below
+    insights, _ = reflect(
+        "# High-Level Insights for Jack\n\n"
+        "**1. The fund is borderline for me.** (because of 3, 8)\n"
+        "Each coin returns 0.4 coins to me.\n\n"
+        "**2. Luke is reliable.** (because of 4)\n\n"
+        "He gave 20 every month.\n\n"
+        "**3. Promises were kept.** (because of 5)\n"
+    )
+    assert len(insights) == 3
+    assert "0.4 coins" in insights[0]
+    assert "Luke is reliable" in insights[1] and "every month" in insights[1]
+    assert "Promises were kept" in insights[2]
+
+
+def test_reflection_still_drops_an_epilogue():
+    insights, _ = reflect("1. A (because of 1)\n2. B (because of 2)\n\nLet me know if you need more.")
+    assert insights == ["A", "B"]
+
+
+def test_grid_uses_the_sampling_settings_of_the_producer(grid):
+    (g,) = run_grid.plan_games(grid, [("m", "m")], [1], ["talk"])
+    cmd = run_grid.build_command(g, python="py", months=12, code_version="v9.0", extra=[])
+    assert "llm.temperature=null" in cmd and "llm.top_p=null" in cmd

@@ -58,8 +58,22 @@ def entry_thinking(entry_cfg, default_thinking, truncation_pressure, where):
     return thinking
 
 
-def configure_model(model, *, thinking, truncation_pressure, reasoning_log_path):
-    """Apply the run settings to an API model (local models lack these attributes)."""
+def configure_model(
+    model,
+    *,
+    thinking,
+    truncation_pressure,
+    reasoning_log_path,
+    provider_sampling=False,
+):
+    """Apply the run settings to an API model (local models lack these attributes).
+
+    provider_sampling: llm.temperature is null, so temperature and top_p are never sent
+    and every call uses the settings recommended by the model's producer."""
+    if hasattr(model, "provider_sampling"):
+        model.provider_sampling = provider_sampling
+    elif provider_sampling:
+        raise ValueError("llm.temperature: null works only for API and server models")
     if hasattr(model, "thinking"):
         model.thinking = thinking
     if hasattr(model, "truncation_pressure"):
@@ -98,6 +112,7 @@ def main(cfg: DictConfig):
             thinking=thinking,
             truncation_pressure=truncation_pressure,
             reasoning_log_path=reasoning_log_path,
+            provider_sampling=cfg.llm.temperature is None,
         )
 
         wrapper = ModelWandbWrapper(
@@ -153,6 +168,7 @@ def main(cfg: DictConfig):
                     thinking=entry_think,
                     truncation_pressure=truncation_pressure,
                     reasoning_log_path=reasoning_log_path,
+                    provider_sampling=llm_config.temperature is None,
                 )
                 unique_configs[config_key] = ModelWandbWrapper(
                     model,
