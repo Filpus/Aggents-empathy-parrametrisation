@@ -1,4 +1,4 @@
 [submodule "pathfinder"]
 	path = pathfinder
 	url = https://github.com/Filpus/PathFinderEmpathyParametrisation.git
-	branch = deepseek
+	branch = main
