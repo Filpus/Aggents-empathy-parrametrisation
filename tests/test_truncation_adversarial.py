@@ -375,3 +375,98 @@ def test_openrouter_truncated_none_content_retried_then_falls_back(
     msgs = [r.getMessage() for r in caplog.records]
     assert any("TRUNCATED_TWICE" in m for m in msgs)
     assert any("LLM_FALLBACK" in m for m in msgs)
+
+
+# ---------------------------------------------------------------------------
+# 6. Ollama: a truncated reply (done_reason="length") is retried like the APIs
+# ---------------------------------------------------------------------------
+
+
+class FakeOllamaClient:
+    """Stands in for the httpx.Client of OllamaAPI; records every /api/chat payload.
+
+    A reply is (done_reason, content); thinking text is always present, as with
+    a reasoning model that spent its budget on thinking.
+    """
+
+    def __init__(self, replies):
+        self._replies = list(replies)
+        self.requests = []
+
+    def post(self, path, json):
+        assert path == "/api/chat"
+        self.requests.append(copy.deepcopy(json))
+        done_reason, content = self._replies.pop(0)
+        body = {
+            "message": {"content": content, "thinking": "(thinking)"},
+            "prompt_eval_count": 10,
+            "eval_count": 5,
+            "done_reason": done_reason,
+        }
+        return SimpleNamespace(raise_for_status=lambda: None, json=lambda: body)
+
+
+def make_ollama(replies, thinking="enabled", log_path=None):
+    model = get_api_model("ollama-qwen3.5:9b", 0)
+    assert type(model).__name__ == "OllamaAPI"
+    client = FakeOllamaClient(replies)
+    model.client = client
+    model.thinking = thinking
+    model.reasoning_log_path = log_path
+    return model, client
+
+
+def test_ollama_truncated_reply_is_retried_with_note_and_logged_as_attempt_2(
+    tmp_path,
+):
+    # Attack vector: OllamaAPI logged "TRUNCATED reply" but never set
+    # last_truncated, so _request_with_retry treated the cut-off reply as
+    # complete: no retry, and the decision fell back to the default.
+    log_path = tmp_path / "reasoning.jsonl"
+    model, client = make_ollama(
+        [("length", ""), ("stop", "Short.\nAnswer: 7")], log_path=str(log_path)
+    )
+    wrapper = make_wrapper(model)
+    lm = run_gen_find_chain(wrapper)
+
+    assert len(client.requests) == 2, "truncated Ollama reply was not retried"
+    assert lm["option"] == "7"
+    assert wrapper.fallback_count == 0
+    assert (ModelAPI.truncated_retry, ModelAPI.truncated_twice) == (1, 0)
+    retry_last = client.requests[1]["messages"][-1]
+    assert retry_last["role"] == "user"
+    assert NOTE_FRAGMENT in retry_last["content"]
+    assert NOTE_FRAGMENT not in client.requests[0]["messages"][-1]["content"]
+    lines = [json.loads(x) for x in log_path.read_text().splitlines() if x.strip()]
+    assert [(line["finish_reason"], line["attempt"]) for line in lines] == [
+        ("length", 1),
+        ("stop", 2),
+    ]
+
+
+def test_ollama_truncated_twice_counts_as_no_answer(caplog):
+    caplog.set_level(logging.WARNING)
+    model, client = make_ollama([("length", "I think"), ("length", "Let me")])
+    wrapper = make_wrapper(model)
+    lm = run_gen_find_chain(wrapper)
+
+    assert len(client.requests) == 2
+    assert lm["option"] == "0"
+    assert wrapper.fallback_count >= 1
+    assert (ModelAPI.truncated_retry, ModelAPI.truncated_twice) == (1, 1)
+    msgs = [r.getMessage() for r in caplog.records]
+    assert any("TRUNCATED_TWICE" in m for m in msgs)
+    assert any("LLM_FALLBACK" in m for m in msgs)
+
+
+def test_ollama_complete_reply_is_sent_once(tmp_path):
+    log_path = tmp_path / "reasoning.jsonl"
+    model, client = make_ollama([("stop", "Fine.\nAnswer: 4")], log_path=str(log_path))
+    wrapper = make_wrapper(model)
+    lm = run_gen_find_chain(wrapper)
+
+    assert len(client.requests) == 1
+    assert lm["option"] == "4"
+    assert ModelAPI.truncated_retry == 0
+    lines = [json.loads(x) for x in log_path.read_text().splitlines() if x.strip()]
+    assert [line["attempt"] for line in lines] == [1]
