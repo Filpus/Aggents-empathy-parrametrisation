@@ -65,8 +65,9 @@ def split_insights(reply: str) -> list[str]:
       line; a deeper marker is a sub-item: its text joins the item, an evidence-only sub-item
       ("Evidence: statements 1 and 2") is dropped.
     - An unindented line without a marker continues the item (wrapped text), unless it follows a
-      blank line or an item already closed by its evidence: then it is an epilogue and the list
-      ends.
+      blank line or an item already closed by its evidence and no further item comes: then it is
+      an epilogue and the list ends. If more items follow, it explains the current item
+      ("**1. Title** (because of 3)" / explanation / "**2. Title** ...").
     - A numbered item may hold the following numbers on the same line ("1. A (because of 1) 2. B").
     - Text before the first item is kept as an insight only if the list starts at "2." (the reply
       continued an assistant prefill "1.") or it carries evidence; otherwise it is a preamble
@@ -77,7 +78,8 @@ def split_insights(reply: str) -> list[str]:
     items: list[tuple[int | None, list[str]]] = []  # (marker number or None, lines)
     base_indent = None
     after_blank = False
-    for line in (reply or "").splitlines():
+    reply_lines = (reply or "").splitlines()
+    for pos, line in enumerate(reply_lines):
         if not line.strip():
             after_blank = True
             continue
@@ -94,7 +96,10 @@ def split_insights(reply: str) -> list[str]:
             items.append((number, [line[m.end() :]]))
         elif not items:
             lead.append(line)
-        elif after_blank or _EVIDENCE.search(items[-1][1][-1]):
+        elif (after_blank or _EVIDENCE.search(items[-1][1][-1])) and not any(
+            _LINE_MARKER.match(rest) and _indent(rest) <= base_indent
+            for rest in reply_lines[pos + 1 :]
+        ):
             break  # epilogue after the list
         else:
             items[-1][1].append(line)  # wrapped continuation of the current item

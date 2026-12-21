@@ -22,6 +22,7 @@ class PublicGoodsActComponent(ActComponent):
         interval: list[int],
         overusage_threshold: int,
     ):
+        fallback = {}
         res, html = prompt_action_choose_contribution(
             self.model,
             self.persona.identity,
@@ -31,6 +32,9 @@ class PublicGoodsActComponent(ActComponent):
             context,
             interval,
             consider_identity_persona=self.cfg.consider_identity_persona,
+            fallback_out=fallback,
         )
         res = int(res)
+        # read by the persona: decision_fallback / fallback_reason columns of log_env.json
+        self.last_fallback_reason = fallback.get("reason")
         return res, [html]

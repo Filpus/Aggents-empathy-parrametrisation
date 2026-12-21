@@ -81,7 +81,16 @@ def run(
         raise ValueError(f"Unknown environment class: {cfg.env.class_name}")
     agent_id, obs = env.reset()
 
+    # v9.0: models that log requests (reasoning.jsonl) record the month of each call
+    logged_models = {
+        id(w.base_lm): w.base_lm
+        for w in [*wrappers, wrapper_framework]
+        if hasattr(w.base_lm, "call_tag")
+    }.values()
+
     while True:
+        for base_lm in logged_models:
+            base_lm.call_round = env.num_round
         agent = personas[agent_id]
         action = agent.loop(obs)
 

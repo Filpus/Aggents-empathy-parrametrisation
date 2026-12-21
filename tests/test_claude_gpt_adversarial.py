@@ -233,6 +233,7 @@ DEEPSEEK_RECORD_KEYS = [
     "agent",
     "phase",
     "query",
+    "round",  # v9.0: month of the call (None when the simulation does not set it)
     "model",
     "thinking",
     "prompt_tokens",
