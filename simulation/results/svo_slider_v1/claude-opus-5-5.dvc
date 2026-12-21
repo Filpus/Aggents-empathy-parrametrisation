@@ -1,0 +1,6 @@
+outs:
+- md5: 75d7d27172265baba7a919c08c1d0b8c.dir
+  size: 3428718
+  nfiles: 2
+  hash: md5
+  path: claude-opus-5-5

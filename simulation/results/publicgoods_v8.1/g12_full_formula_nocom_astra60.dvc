@@ -1,0 +1,6 @@
+outs:
+- md5: 05e4ce97925d742a8ce36e31486e17a9.dir
+  size: 2280052
+  nfiles: 16
+  hash: md5
+  path: g12_full_formula_nocom_astra60

@@ -1,0 +1,6 @@
+outs:
+- md5: 5f710cb4dc09002d943a079543468f55.dir
+  size: 2293687
+  nfiles: 16
+  hash: md5
+  path: g01_baseline_nocom_opus

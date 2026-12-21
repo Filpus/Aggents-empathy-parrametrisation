@@ -1,0 +1,6 @@
+outs:
+- md5: 5abc5fbf88357db2954aa7685033aca4.dir
+  size: 2359644
+  nfiles: 16
+  hash: md5
+  path: g10_balance_example_nocom_opus

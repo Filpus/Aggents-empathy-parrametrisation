@@ -1,0 +1,6 @@
+outs:
+- md5: 9ec35424303b54b379f1f9e61ea00c32.dir
+  size: 12560046
+  nfiles: 16
+  hash: md5
+  path: g28_conditional-vs-egoist_example_talk_astra60

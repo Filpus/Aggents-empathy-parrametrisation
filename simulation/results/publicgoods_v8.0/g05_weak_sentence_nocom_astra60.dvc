@@ -1,0 +1,6 @@
+outs:
+- md5: 25d683c27f314989141cd011fc57a16d.dir
+  size: 2238103
+  nfiles: 16
+  hash: md5
+  path: g05_weak_sentence_nocom_astra60

@@ -1,0 +1,6 @@
+outs:
+- md5: 0a90913d4da6e3e490f0547ddafdec50.dir
+  size: 16193775
+  nfiles: 16
+  hash: md5
+  path: g16_conditional_example_talk_opus

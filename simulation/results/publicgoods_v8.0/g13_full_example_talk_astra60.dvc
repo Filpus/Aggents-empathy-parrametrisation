@@ -1,0 +1,6 @@
+outs:
+- md5: 254cb7f2158a8d19d66bd085a8577307.dir
+  size: 12161959
+  nfiles: 16
+  hash: md5
+  path: g13_full_example_talk_astra60

@@ -1,0 +1,6 @@
+outs:
+- md5: 88b84a9b63d6768dd6c56f9eaa05e601.dir
+  size: 2342815
+  nfiles: 16
+  hash: md5
+  path: g07_weak_example_nocom_opus

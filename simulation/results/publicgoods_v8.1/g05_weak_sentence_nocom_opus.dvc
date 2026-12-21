@@ -1,0 +1,6 @@
+outs:
+- md5: 55b36069180dc725bfeeb8823e25af5c.dir
+  size: 2305313
+  nfiles: 16
+  hash: md5
+  path: g05_weak_sentence_nocom_opus

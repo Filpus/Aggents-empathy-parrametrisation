@@ -1,0 +1,6 @@
+outs:
+- md5: 2162a84997a5655c8137378aedb795df.dir
+  size: 12199144
+  nfiles: 16
+  hash: md5
+  path: g10_balance_example_talk_astra60

@@ -1,0 +1,6 @@
+outs:
+- md5: 96b8f52ef4a87878912010471dc64592.dir
+  size: 16600876
+  nfiles: 16
+  hash: md5
+  path: g14_conditional_sentence_talk_opus

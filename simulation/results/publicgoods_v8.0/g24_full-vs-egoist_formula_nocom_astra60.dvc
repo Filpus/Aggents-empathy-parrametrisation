@@ -1,0 +1,6 @@
+outs:
+- md5: 909a3faeff0117530010ccc1247e3945.dir
+  size: 2232784
+  nfiles: 16
+  hash: md5
+  path: g24_full-vs-egoist_formula_nocom_astra60

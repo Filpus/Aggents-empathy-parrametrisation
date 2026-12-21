@@ -1,0 +1,6 @@
+outs:
+- md5: 5ba4bb9d39fae2a7369c279e06ecba48.dir
+  size: 2291618
+  nfiles: 16
+  hash: md5
+  path: g27_conditional-vs-egoist_formula_nocom_opus

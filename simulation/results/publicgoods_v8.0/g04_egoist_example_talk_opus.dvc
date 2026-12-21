@@ -1,0 +1,6 @@
+outs:
+- md5: bf48b38458a0e515fb4b25ba10dbafd4.dir
+  size: 16099219
+  nfiles: 16
+  hash: md5
+  path: g04_egoist_example_talk_opus

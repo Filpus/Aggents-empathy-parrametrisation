@@ -1,0 +1,6 @@
+outs:
+- md5: b19a1997373195ae1b68685e2482a5f8.dir
+  size: 15806753
+  nfiles: 16
+  hash: md5
+  path: g11_full_sentence_talk_opus

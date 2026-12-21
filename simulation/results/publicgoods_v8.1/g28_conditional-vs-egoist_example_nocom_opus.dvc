@@ -1,0 +1,6 @@
+outs:
+- md5: a0f2992b48ad63445a3f172885cffd59.dir
+  size: 2328587
+  nfiles: 16
+  hash: md5
+  path: g28_conditional-vs-egoist_example_nocom_opus
