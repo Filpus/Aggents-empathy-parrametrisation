@@ -136,6 +136,10 @@ class PublicGoodsConcurrentEnv(ConcurrentEnv):
             row["payoff"] = payoff
             row["fund_total"] = fund_total
             row["fund_share"] = share
+            # v9.0: the contribution is the default 0, not the model's answer
+            stats = getattr(state["action"][agent], "stats", None) or {}
+            row["decision_fallback"] = bool(stats.get("decision_fallback", False))
+            row["fallback_reason"] = stats.get("fallback_reason")
 
             state["collected_resource"][agent] += c
             state["last_collected_resource"][agent] = c

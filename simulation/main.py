@@ -13,6 +13,7 @@ from transformers import set_seed
 import wandb
 from pathfinder import get_model
 from simulation.utils import ModelWandbWrapper, WandbLogger
+from simulation.utils.provenance import write_code_version
 
 from .persona import EmbeddingModel
 from .scenarios.fishing.run import run as run_scenario_fishing
@@ -205,6 +206,8 @@ def main(cfg: DictConfig):
             experiment_storage,
         )
     elif cfg.experiment.scenario == "publicgoods":
+        # v9.0: commits of the project and pathfinder that produced this run
+        write_code_version(experiment_storage, cfg.get("code_version"))
         run_scenario_publicgoods(
             cfg.experiment,
             logger,

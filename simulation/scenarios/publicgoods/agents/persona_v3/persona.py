@@ -92,11 +92,16 @@ class PublicGoodsPersona(PersonaAgent):
                         obs.before_harvesting_sustainability_threshold,
                     )
                 )
+                fallback_reason = getattr(self.act, "last_fallback_reason", None)
                 action = PersonaActionHarvesting(
                     self.agent_id,
                     "irrigation fund",
                     num_resource,
-                    stats={f"{self.agent_id}_collected_resource": num_resource},
+                    stats={
+                        f"{self.agent_id}_collected_resource": num_resource,
+                        "decision_fallback": fallback_reason is not None,
+                        "fallback_reason": fallback_reason,
+                    },
                     html_interactions=html_interactions,
                 )
             else:

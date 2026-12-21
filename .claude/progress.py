@@ -1,25 +1,49 @@
-"""Live progress of the local game queue (run_local_queue.ps1), refreshed every 30 s.
+"""Live progress of the local game queue, refreshed every 30 s (Windows, Linux, macOS).
 
-Usage:  .venv\\Scripts\\python.exe .claude\\progress.py [--once]
-Reads only files the games write anyway: results/<scenario>_v7.0/<group>/<run>/log_env.json,
-reasoning.jsonl, and the queue's logs in %TEMP%\\govsim_local.
+Usage:  python .claude/progress.py [--once] [--log-dir DIR]
+Queue logs: --log-dir, else env GOVSIM_LOG_DIR, else logs/grid of scripts/run_grid.py if it
+exists, else <temp>/govsim_local of run_local_queue.ps1.
+Reads only files the games write anyway: results/<scenario>_<version>/<group>/<run>/log_env.json,
+reasoning.jsonl, and the queue's logs (<group>.log, planned.txt).
 """
 
 import datetime as dt
 import glob
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
-RESULTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "simulation", "results")
-LOG_DIR = os.path.join(os.environ.get("TEMP", ""), "govsim_local")
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+RESULTS = os.path.join(REPO, "simulation", "results")
+
+
+def default_log_dir(argv=None, environ=None):
+    argv = sys.argv if argv is None else argv
+    environ = os.environ if environ is None else environ
+    if "--log-dir" in argv:
+        i = argv.index("--log-dir")
+        if i + 1 < len(argv):
+            return argv[i + 1]
+    if environ.get("GOVSIM_LOG_DIR"):
+        return environ["GOVSIM_LOG_DIR"]
+    grid = os.path.join(REPO, "logs", "grid")
+    if os.path.isdir(grid):
+        return grid
+    return os.path.join(tempfile.gettempdir(), "govsim_local")
+
+
+LOG_DIR = default_log_dir()
 PLAN = os.path.join(LOG_DIR, "planned.txt")
 STALL_MIN = 10  # no model call for this long -> flag the game
 
 
 def gpu_line():
+    if shutil.which("nvidia-smi") is None:
+        return "GPU: brak nvidia-smi"
     try:
         out = subprocess.run(
             ["nvidia-smi", "--query-gpu=memory.used,memory.total,utilization.gpu", "--format=csv,noheader,nounits"],
@@ -89,7 +113,7 @@ def game_status(group, months_total):
         "fund": [sum(decisions[r]) for r in sorted(decisions)],
         "last_dec": decisions[max(decisions)] if decisions else [],
         "trunc": sum(c.get("finish_reason") == "length" for c in calls),
-        "fallback": err.count("Returning default value"),
+        "fallback": err.count("Returning default value") + err.count("LLM_FALLBACK"),
     }
 
 

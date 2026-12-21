@@ -70,7 +70,9 @@ def parse_final_number(text, markers=DEFAULT_MARKERS, number=r"\d+"):
     return None, len(found)
 
 
-def final_number(lm, original, *, where, agent="", default=None, if_no_number=None):
+def final_number(
+    lm, original, *, where, agent="", default=None, if_no_number=None, report=None
+):
     """Re-parse the raw reply of `lm`; fall back to the original pathfinder parse.
 
     lm: pathfinder Model after gen/find (carries `last_response` for API models)
@@ -79,6 +81,8 @@ def final_number(lm, original, *, where, agent="", default=None, if_no_number=No
     default: the default value the original parse falls back to
     if_no_number: value to return when the final marker is present but has no
         number after it (e.g. "Answer: N/A" -> no agreed limit). None = keep original.
+    report: optional dict; set report["used_default"] = True when the final marker has
+        no readable number and `default` is returned (decision fallback flag, v9.0).
     """
     raw = getattr(lm, "last_response", "") or ""
     if not raw:
@@ -111,6 +115,8 @@ def final_number(lm, original, *, where, agent="", default=None, if_no_number=No
             default,
             raw[-300:],
         )
+        if report is not None:
+            report["used_default"] = True
         return default
     if parsed is None:
         log.warning(

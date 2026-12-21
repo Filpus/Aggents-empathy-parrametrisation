@@ -178,3 +178,6 @@ simulation/results/**
 !simulation/results/**/
 !simulation/results/**/*.dvc
 !simulation/results/**/.gitignore
+
+# Grid runner logs (scripts/run_grid.py)
+logs/

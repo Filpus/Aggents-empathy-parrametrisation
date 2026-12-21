@@ -3,7 +3,7 @@ from datetime import datetime
 from simulation.persona.common import PersonaIdentity
 from simulation.utils import ModelWandbWrapper
 from simulation.utils.answer_parsing import final_number
-from pathfinder import assistant, system, user
+from pathfinder import ModelAPI, assistant, system, user
 
 from .utils import (
     consider_identity_persona_prompt,
@@ -26,8 +26,14 @@ def prompt_action_choose_contribution(
     context: str,
     interval: list[int],
     consider_identity_persona: bool = True,
+    fallback_out: dict | None = None,
 ):
+    """fallback_out (optional dict): gets "reason" = decision_fallback_reason(...)."""
     lm = model.start_chain(identity.name, "publicgoods_cognition_act", "choose_act_options")
+    # v9.0: remember whether this decision fell back to the default (logged in log_env.json)
+    fallbacks_before = model.fallback_count
+    truncated_twice_before = ModelAPI.truncated_twice
+    report = {}
 
     with user():
         lm += f"{get_sytem_prompt(identity)}\n"
@@ -69,10 +75,31 @@ def prompt_action_choose_contribution(
                 where="publicgoods_act_choose_contribution",
                 agent=identity.name,
                 default="0",
+                report=report,
             )
         )
         reasoning = lm["reasoning"]
 
     model.end_chain(identity.name, lm)
 
+    if fallback_out is not None:
+        fallback_out["reason"] = decision_fallback_reason(
+            model.fallback_count > fallbacks_before,
+            ModelAPI.truncated_twice > truncated_twice_before,
+            report.get("used_default", False),
+        )
     return option, lm.html()
+
+
+def decision_fallback_reason(fallback, truncated_twice, used_default):
+    """Why the contribution is the default 0, or None if the model gave it (v9.0).
+
+    truncated_twice: the reply was cut off twice (it counts as no answer);
+    unparsed_reply: the reply arrived but no contribution could be read from it;
+    no_number_after_answer: "Answer:" is there but without a readable number.
+    """
+    if fallback:
+        return "truncated_twice" if truncated_twice else "unparsed_reply"
+    if used_default:
+        return "no_number_after_answer"
+    return None
