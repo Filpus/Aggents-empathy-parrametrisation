@@ -1,0 +1,6 @@
+outs:
+- md5: 8fc1bf3bb591bb80e540a840f048877a.dir
+  size: 3074205
+  nfiles: 2
+  hash: md5
+  path: gpt-6-astra

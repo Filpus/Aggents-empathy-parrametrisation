@@ -1,0 +1,6 @@
+outs:
+- md5: aab3c119f1402d89b35515094dcdc129.dir
+  size: 2313827
+  nfiles: 16
+  hash: md5
+  path: g15_conditional_formula_nocom_opus

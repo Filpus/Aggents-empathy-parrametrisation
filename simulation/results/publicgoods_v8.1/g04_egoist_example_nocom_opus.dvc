@@ -1,0 +1,6 @@
+outs:
+- md5: a65c95b52df5ff08139b3c17605c6aff.dir
+  size: 2323311
+  nfiles: 16
+  hash: md5
+  path: g04_egoist_example_nocom_opus

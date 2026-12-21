@@ -1,0 +1,6 @@
+outs:
+- md5: 1b7353f58871902e0aed605311bde84c.dir
+  size: 2311268
+  nfiles: 16
+  hash: md5
+  path: g24_full-vs-egoist_formula_nocom_opus

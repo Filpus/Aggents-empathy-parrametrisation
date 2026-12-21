@@ -1,0 +1,6 @@
+outs:
+- md5: 7a2079f4db95ea59361e401b17d41115.dir
+  size: 16315462
+  nfiles: 16
+  hash: md5
+  path: g28_conditional-vs-egoist_example_talk_opus
