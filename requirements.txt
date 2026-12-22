@@ -15,5 +15,6 @@ flask_caching
 sentence_transformers
 randomname
 httpx  # Ollama client (pathfinder)
+openpyxl  # decision table (analysis/decision_table.py)
 #Dev
 black
