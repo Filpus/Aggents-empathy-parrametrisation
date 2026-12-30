@@ -1,0 +1,6 @@
+outs:
+- md5: df32ac118970526ea911c879f65d750a.dir
+  size: 12774384
+  nfiles: 16
+  hash: md5
+  path: g07_weak_example_talk_astra60_r4

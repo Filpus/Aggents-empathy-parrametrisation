@@ -1,0 +1,6 @@
+outs:
+- md5: d3586f87058a3045c16870a55e5479ed.dir
+  size: 13098606
+  nfiles: 16
+  hash: md5
+  path: g05_weak_sentence_talk_astra60_r1

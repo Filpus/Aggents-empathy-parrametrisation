@@ -1,0 +1,6 @@
+outs:
+- md5: e9263cdffa33476b7abdb76b399ba831.dir
+  size: 16897455
+  nfiles: 16
+  hash: md5
+  path: g07_weak_example_talk_opus_r3
