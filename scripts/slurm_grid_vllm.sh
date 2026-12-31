@@ -8,6 +8,7 @@
 #   FULL_HISTORY=1 sbatch scripts/slurm_grid_vllm.sh   # 31 games without talk, farmers see every past month
 #   GAMES=29 VARIANTS=talk REPEATS=10 SERIES=v9.0_stability sbatch scripts/slurm_grid_vllm.sh
 #                                                    # game 29 ten times, labels qwen27b_r1 ... qwen27b_r10
+#   SVO=1 sbatch scripts/slurm_grid_vllm.sh       # SVO test (960 questions) instead of games; PILOT=1: 12 questions
 #
 #SBATCH --job-name=pg-qwen
 #SBATCH --gres=gpu:1
@@ -42,7 +43,11 @@ SERIES="${SERIES:-}"
 [[ -z "$SERIES" || "$SERIES" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]] \
   || { echo "SERIES may hold only letters, digits, '_', '.' and '-' (e.g. v9.0_stability), not $SERIES"; exit 1; }
 [[ "$SERIES" != publicgoods_* ]] || { echo "SERIES without the publicgoods_ prefix: ${SERIES#publicgoods_}"; exit 1; }
-CONCURRENT="${CONCURRENT:-10}"
+# 1: the SVO test of the level prompts (analysis/svo_slider.py) instead of games
+SVO="${SVO:-0}"
+[[ "$SVO" =~ ^[01]$ ]] || { echo "SVO must be 0 or 1, not $SVO"; exit 1; }
+# requests at a time: a game sends one at a time, an SVO question is one short request
+if [ "$SVO" = 1 ]; then CONCURRENT="${CONCURRENT:-32}"; else CONCURRENT="${CONCURRENT:-10}"; fi
 GPUS="${GPUS:-1}"
 JOB="${SLURM_JOB_ID:-local}"
 export HF_HOME="${HF_HOME:-$REPO/hf_models}" HF_HUB_OFFLINE=1
@@ -63,7 +68,11 @@ fi
 # the default series is left to run_grid.py
 [ "$VERSION" = v9.0 ] || EXTRA+=(--code-version "$VERSION")
 # shows at once if the cluster did not pass FULL_HISTORY to the job
-echo "result series: publicgoods_$VERSION, games: $GAMES, variants: $VARIANTS, full history: $FULL_HISTORY, repeats: $REPEATS"
+if [ "$SVO" = 1 ]; then
+  echo "SVO test: svo_slider_v1/qwen-3.6-27b, pilot: ${PILOT:-0}, concurrent: $CONCURRENT"
+else
+  echo "result series: publicgoods_$VERSION, games: $GAMES, variants: $VARIANTS, full history: $FULL_HISTORY, repeats: $REPEATS"
+fi
 MODELS=()
 if [ "$REPEATS" = 1 ]; then
   MODELS=(--model "vllm-$MODEL=$LABEL")
@@ -95,10 +104,15 @@ for _ in $(seq 1 360); do
 done
 curl -fs "$VLLM_BASE_URL/models" > /dev/null || { echo "THE MODEL SERVER DID NOT START WITHIN AN HOUR"; exit 1; }
 
+if [ "$SVO" = 1 ]; then
+  RUN=(-m analysis.svo_slider run --model qwen-3.6-27b --workers "$CONCURRENT" --passes 3)
+  [ "${PILOT:-0}" = 1 ] && RUN+=(--first 12)
+else
+  RUN=(scripts/run_grid.py "${MODELS[@]}" --games "$GAMES" --variants "$VARIANTS"
+    --concurrent "$CONCURRENT" --offline --log-dir "logs/grid/$JOB" ${EXTRA[@]+"${EXTRA[@]}"})
+fi
 # -u: progress lines appear in the job output at once
-.venv/bin/python -u scripts/run_grid.py \
-  "${MODELS[@]}" --games "$GAMES" --variants "$VARIANTS" \
-  --concurrent "$CONCURRENT" --offline --log-dir "logs/grid/$JOB" ${EXTRA[@]+"${EXTRA[@]}"} &
+.venv/bin/python -u "${RUN[@]}" &
 GRID=$!
 wait "$GRID"; CODE=$?
 # a signal ends the first wait early: let the runner stop its games
