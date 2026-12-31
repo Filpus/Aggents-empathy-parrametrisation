@@ -1,0 +1,6 @@
+outs:
+- md5: f91292f0c7c346127c196aa01c2d1c5e.dir
+  size: 12595524
+  nfiles: 16
+  hash: md5
+  path: g01_baseline_talk_astra60_r2

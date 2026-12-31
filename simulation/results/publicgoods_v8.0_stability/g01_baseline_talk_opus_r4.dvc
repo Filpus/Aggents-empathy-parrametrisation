@@ -1,0 +1,6 @@
+outs:
+- md5: 0451852b3611ab16de4abb65d78568a1.dir
+  size: 17343081
+  nfiles: 16
+  hash: md5
+  path: g01_baseline_talk_opus_r4

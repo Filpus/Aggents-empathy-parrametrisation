@@ -1,0 +1,6 @@
+outs:
+- md5: dbe88104f8cf443717fedc543159935e.dir
+  size: 2352311
+  nfiles: 17
+  hash: md5
+  path: g01_baseline_nocom_astra60_r3
