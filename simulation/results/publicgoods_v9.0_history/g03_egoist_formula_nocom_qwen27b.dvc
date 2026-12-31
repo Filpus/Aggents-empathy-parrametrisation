@@ -1,0 +1,6 @@
+outs:
+- md5: 20aef15b981ab1e4143643d8a4164a42.dir
+  size: 2927379
+  nfiles: 17
+  hash: md5
+  path: g03_egoist_formula_nocom_qwen27b
