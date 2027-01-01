@@ -1,0 +1,6 @@
+outs:
+- md5: 549a466ea6f970c596885b3ae5735de5.dir
+  size: 2912306
+  nfiles: 17
+  hash: md5
+  path: g01_baseline_nocom_qwen27b_r3

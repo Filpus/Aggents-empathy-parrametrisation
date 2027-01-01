@@ -78,3 +78,16 @@
 /g25_full-vs-egoist_example_nocom_astra60_r2
 /g25_full-vs-egoist_example_nocom_astra60_r3
 /g25_full-vs-egoist_example_nocom_astra60_r4
+/g01_baseline_nocom_qwen27b_r1
+/g01_baseline_nocom_qwen27b_r2
+/g01_baseline_nocom_qwen27b_r3
+/g01_baseline_nocom_qwen27b_r4
+/g19_egoist-vs-full_example_nocom_qwen27b_r1
+/g19_egoist-vs-full_example_nocom_qwen27b_r2
+/g19_egoist-vs-full_example_nocom_qwen27b_r3
+/g19_egoist-vs-full_example_nocom_qwen27b_r4
+/g25_full-vs-egoist_example_nocom_qwen27b_r1
+/g25_full-vs-egoist_example_nocom_qwen27b_r2
+/g25_full-vs-egoist_example_nocom_qwen27b_r3
+/g25_full-vs-egoist_example_nocom_qwen27b_r4
+/cluster_logs_helios_29063093
