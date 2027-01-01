@@ -1,0 +1,6 @@
+outs:
+- md5: d0e47c81e34e26e5d390223d4b74caf5.dir
+  size: 3129180
+  nfiles: 17
+  hash: md5
+  path: g11_full_sentence_nocom_qwen27b

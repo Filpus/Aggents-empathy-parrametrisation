@@ -1,0 +1,6 @@
+outs:
+- md5: 7e8fc935db6d24b638f6f78c21c962d0.dir
+  size: 3154671
+  nfiles: 17
+  hash: md5
+  path: g15_conditional_formula_nocom_qwen27b

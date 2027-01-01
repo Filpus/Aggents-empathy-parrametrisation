@@ -1,0 +1,6 @@
+outs:
+- md5: b1f31e681d8f420b68648ae6bf038c67.dir
+  size: 18160233
+  nfiles: 17
+  hash: md5
+  path: g12_full_formula_talk_qwen27b_r2

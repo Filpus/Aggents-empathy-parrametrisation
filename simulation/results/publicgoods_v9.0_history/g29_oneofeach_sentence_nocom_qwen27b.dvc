@@ -1,0 +1,6 @@
+outs:
+- md5: f4839174f0dce9000954a268fabc7dff.dir
+  size: 3093179
+  nfiles: 17
+  hash: md5
+  path: g29_oneofeach_sentence_nocom_qwen27b
