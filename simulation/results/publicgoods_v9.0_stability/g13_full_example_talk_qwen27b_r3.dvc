@@ -1,0 +1,6 @@
+outs:
+- md5: c4d8b2fdad2c75f159e1a459504b5101.dir
+  size: 16822614
+  nfiles: 17
+  hash: md5
+  path: g13_full_example_talk_qwen27b_r3

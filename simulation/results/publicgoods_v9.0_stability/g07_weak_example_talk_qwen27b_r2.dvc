@@ -1,0 +1,6 @@
+outs:
+- md5: 3287edac8b8675f48f0db6af2c89794a.dir
+  size: 16686227
+  nfiles: 17
+  hash: md5
+  path: g07_weak_example_talk_qwen27b_r2

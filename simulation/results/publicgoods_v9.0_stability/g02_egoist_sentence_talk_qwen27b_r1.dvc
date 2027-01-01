@@ -1,0 +1,6 @@
+outs:
+- md5: 8c2d0fc7449d65c96fbed0bd8d353eaa.dir
+  size: 17866645
+  nfiles: 17
+  hash: md5
+  path: g02_egoist_sentence_talk_qwen27b_r1

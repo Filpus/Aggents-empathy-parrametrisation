@@ -1,0 +1,6 @@
+outs:
+- md5: 45c1242584032e9a82b2cadfba5e6976.dir
+  size: 17993851
+  nfiles: 17
+  hash: md5
+  path: g06_weak_formula_talk_qwen27b_r4

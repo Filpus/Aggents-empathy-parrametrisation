@@ -1,0 +1,6 @@
+outs:
+- md5: 0524e0d98080d0077445aeca662644aa.dir
+  size: 16326759
+  nfiles: 17
+  hash: md5
+  path: g04_egoist_example_talk_qwen27b_r3

@@ -1,0 +1,6 @@
+outs:
+- md5: 4f05eed431c4293ece625dd574249a52.dir
+  size: 3074442
+  nfiles: 17
+  hash: md5
+  path: g12_full_formula_nocom_qwen27b
