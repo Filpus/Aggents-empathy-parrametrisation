@@ -1,0 +1,6 @@
+outs:
+- md5: 20e96e2b589b3fd2e0bde82a59f86dd5.dir
+  size: 2441915
+  nfiles: 17
+  hash: md5
+  path: g25_full-vs-egoist_example_nocom_opus_r2

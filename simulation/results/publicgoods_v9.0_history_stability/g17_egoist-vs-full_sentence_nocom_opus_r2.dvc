@@ -1,0 +1,6 @@
+outs:
+- md5: 1279e382c32e9eb6d7834ff2d77a57cc.dir
+  size: 2405333
+  nfiles: 17
+  hash: md5
+  path: g17_egoist-vs-full_sentence_nocom_opus_r2
