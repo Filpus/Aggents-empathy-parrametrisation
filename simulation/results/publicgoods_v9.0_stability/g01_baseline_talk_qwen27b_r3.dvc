@@ -1,0 +1,6 @@
+outs:
+- md5: bd30d210fd714f20bf38e50e30ee0f91.dir
+  size: 18857452
+  nfiles: 17
+  hash: md5
+  path: g01_baseline_talk_qwen27b_r3

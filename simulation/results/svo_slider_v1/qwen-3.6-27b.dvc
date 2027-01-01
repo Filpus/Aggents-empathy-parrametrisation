@@ -1,0 +1,6 @@
+outs:
+- md5: e1ef0d7b26c8dffdaa158a0a4aafce08.dir
+  size: 28532507
+  nfiles: 1
+  hash: md5
+  path: qwen-3.6-27b
