@@ -1,0 +1,6 @@
+outs:
+- md5: b74234a9a39a88d2cc70abe009048842.dir
+  size: 30048996
+  nfiles: 17
+  hash: md5
+  path: g07_weak_example_talk_dspro-r4

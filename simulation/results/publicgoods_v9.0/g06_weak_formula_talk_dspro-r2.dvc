@@ -1,0 +1,6 @@
+outs:
+- md5: 29396171c09423f4230072304faa020e.dir
+  size: 38043219
+  nfiles: 30
+  hash: md5
+  path: g06_weak_formula_talk_dspro-r2

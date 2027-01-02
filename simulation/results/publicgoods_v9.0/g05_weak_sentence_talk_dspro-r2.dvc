@@ -1,0 +1,6 @@
+outs:
+- md5: 21e201ad2f7dc0f84858a5179f0509ca.dir
+  size: 38397722
+  nfiles: 30
+  hash: md5
+  path: g05_weak_sentence_talk_dspro-r2

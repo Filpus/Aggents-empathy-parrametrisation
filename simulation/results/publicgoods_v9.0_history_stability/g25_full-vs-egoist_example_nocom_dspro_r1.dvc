@@ -1,0 +1,6 @@
+outs:
+- md5: 935b53378f908a1e130438f9a8d68446.dir
+  size: 2854111
+  nfiles: 17
+  hash: md5
+  path: g25_full-vs-egoist_example_nocom_dspro_r1

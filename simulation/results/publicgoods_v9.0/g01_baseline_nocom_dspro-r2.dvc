@@ -1,0 +1,6 @@
+outs:
+- md5: c79f4a5aa4d13b6d6bc3568e74c5856b.dir
+  size: 2673556
+  nfiles: 17
+  hash: md5
+  path: g01_baseline_nocom_dspro-r2

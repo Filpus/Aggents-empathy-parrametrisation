@@ -1,0 +1,6 @@
+outs:
+- md5: b5f38cd1319b756948f405f785349df1.dir
+  size: 39705983
+  nfiles: 30
+  hash: md5
+  path: g02_egoist_sentence_talk_dspro-r2
